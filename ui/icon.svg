@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="drop" x="10%" y="10%" width="80%" height="85%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Outer rounded badge -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bgGrad)"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="13.25" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Inner white document sheet -->
+  <path d="M16 15C16 12.7909 17.7909 11 20 11H39L48 20V49C48 51.2091 46.2091 53 44 53H20C17.7909 53 16 51.2091 16 49V15Z" fill="url(#pageGrad)" filter="url(#drop)"/>
+  <!-- Folded corner -->
+  <path d="M39 11L48 20H41C39.8954 20 39 19.1046 39 18V11Z" fill="#bfdbfe"/>
+  <!-- Stylized M (Markdown) inside document -->
+  <path d="M22 39V26.5H25.2L29.5 32.8L33.8 26.5H37V39H33.8V31.5L29.5 37.3L25.2 31.5V39H22Z" fill="#1e40af"/>
+  <!-- Accent reading lines / indicator -->
+  <rect x="22" y="43" width="20" height="3" rx="1.5" fill="#3b82f6"/>
+</svg>

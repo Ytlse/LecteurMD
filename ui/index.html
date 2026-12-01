@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LecteurMD</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="brand-badge" title="LecteurMD — Lecteur & Éditeur Markdown">
+        <img src="/icon.svg" class="brand-logo" alt="LecteurMD">
+        <span class="brand-title">Lecteur<span class="brand-accent">MD</span></span>
+      </div>
+
+      <span class="tb-divider"></span>
+
+      <button id="btn-toc" class="tb-btn" title="Afficher / masquer le Sommaire à gauche (Ctrl+M)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span class="lbl">Sommaire</span>
+      </button>
+
+      <button id="btn-open" class="tb-btn" title="Ouvrir un fichier Markdown (Ctrl+O)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="lbl">Ouvrir</span>
+      </button>
+
+      <button id="btn-new" class="tb-btn" title="Nouveau fichier Markdown (Ctrl+N)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="12" y1="18" x2="12" y2="12"></line>
+          <line x1="9" y1="15" x2="15" y2="15"></line>
+        </svg>
+        <span class="lbl">Nouveau</span>
+      </button>
+
+      <button id="btn-refresh" class="tb-btn" title="Rafraîchir le document depuis le disque (F5)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <span class="lbl">Rafraîchir</span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="doc-capsule">
+        <div class="doc-meta">
+          <svg class="doc-file-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span id="doc-name" class="doc-name">LecteurMD</span>
+          <span id="status-badge" class="status-badge status-read">Mode Lecture</span>
+        </div>
+        <div id="doc-folder" class="doc-folder" title=""></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="zoom-group" title="Ctrl + Molette pour zoomer">
+        <button id="btn-zoom-out" class="zoom-btn" title="Dézoomer (Ctrl+-)">−</button>
+        <button id="btn-zoom-reset" class="zoom-val" title="Ctrl + Molette pour zoomer • Cliquer pour réinitialiser à 100% (Ctrl+0)">100%</button>
+        <button id="btn-zoom-in" class="zoom-btn" title="Zoomer (Ctrl++)">＋</button>
+      </div>
+
+      <button id="btn-mode-toggle" class="mode-btn mode-btn-read" title="Passer en mode édition (ou double-cliquez sur le texte / Ctrl+E)">
+        ✎ Éditer
+      </button>
+
+      <button id="btn-search" class="tb-btn tb-icon-only" title="Rechercher dans le document (Ctrl+F)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button id="btn-theme" class="tb-btn tb-icon-only" title="Basculer thème Clair / Sombre">☾</button>
+
+      <div class="menu-wrap">
+        <button id="btn-menu" class="tb-btn tb-icon-only" title="Outils et options">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="1.5"></circle>
+            <circle cx="19" cy="12" r="1.5"></circle>
+            <circle cx="5" cy="12" r="1.5"></circle>
+          </svg>
+        </button>
+        <div id="tools-menu" class="dropdown-menu hidden">
+          <button class="menu-item" id="act-copy-rich">📋 Copier le texte formaté</button>
+          <button class="menu-item" id="act-print">🖨 Imprimer / Exporter en PDF</button>
+          <div class="menu-sep"></div>
+          <div class="menu-section-label">Mise en page</div>
+          <div class="width-choices">
+            <button class="width-btn" data-width="0">Pleine page</button>
+            <button class="width-btn" data-width="1100">Large</button>
+            <button class="width-btn" data-width="820">Colonne</button>
+          </div>
+          <div class="menu-sep"></div>
+          <button class="menu-item" id="act-associate">🔗 Associer aux fichiers .md (Windows)</button>
+        </div>
+      </div>
+
+      <span class="tb-divider"></span>
+
+      <button id="btn-history" class="tb-btn" title="Afficher / masquer l'Historique à droite (Ctrl+H)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="lbl">Historique</span>
+        <span id="history-count" class="count-pill">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="editor-toolbar" class="editor-toolbar hidden">
+    <div class="et-buttons">
+      <button class="et-btn" data-md="bold" title="Gras (Ctrl+B)"><b>Gras</b></button>
+      <button class="et-btn" data-md="italic" title="Italique (Ctrl+I)"><i>Italique</i></button>
+      <button class="et-btn" data-md="strike" title="Barré"><s>Barré</s></button>
+      <span class="et-sep"></span>
+      <button class="et-btn" data-md="h1" title="Titre 1">H1</button>
+      <button class="et-btn" data-md="h2" title="Titre 2">H2</button>
+      <button class="et-btn" data-md="h3" title="Titre 3">H3</button>
+      <span class="et-sep"></span>
+      <button class="et-btn" data-md="ul" title="Liste à puces">• Liste</button>
+      <button class="et-btn" data-md="ol" title="Liste numérotée">1. Liste</button>
+      <button class="et-btn" data-md="task" title="Case à cocher">☑ Tâche</button>
+      <span class="et-sep"></span>
+      <button class="et-btn" data-md="quote" title="Citation">❝ Citation</button>
+      <button class="et-btn" data-md="code" title="Bloc de code">&lt;/&gt; Code</button>
+      <button class="et-btn" data-md="table" title="Insérer un tableau">⊞ Tableau</button>
+      <button class="et-btn" data-md="link" title="Insérer un lien">🔗 Lien</button>
+    </div>
+    <div class="et-hint">
+      Cliquez sur <strong>✓ Mode Lecture</strong> (ou <kbd>Échap</kbd>) pour enregistrer et lire
+    </div>
+  </div>
+
+  <div id="search-bar" class="search-bar hidden">
+    <input type="text" id="search-input" placeholder="Rechercher dans le document…">
+    <span id="search-count" class="search-count">0 / 0</span>
+    <button id="search-prev" class="search-nav" title="Occurrence précédente (Maj+Entrée)">▲</button>
+    <button id="search-next" class="search-nav" title="Occurrence suivante (Entrée)">▼</button>
+    <button id="search-close" class="search-close" title="Fermer (Échap)">✕</button>
+  </div>
+
+  <div class="workspace" id="workspace">
+    <!-- SOMMAIRE À GAUCHE -->
+    <aside id="toc-panel" class="sidebar sidebar-left">
+      <div class="sidebar-header">
+        <div class="sb-title-wrap">
+          <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Sommaire</span>
+        </div>
+        <button id="btn-close-toc" class="sb-close" title="Masquer le sommaire">✕</button>
+      </div>
+      <nav id="toc-list" class="toc-list"></nav>
+    </aside>
+
+    <!-- DOCUMENT AU CENTRE (FEUILLE BLANCHE) -->
+    <main id="main-pane" class="main-pane">
+      <div id="reader-view" class="reader-view">
+        <div class="reader-paper">
+          <div class="reader-subtle-hint" id="reader-hint">
+            <span>Double-cliquez sur un paragraphe pour l'éditer</span>
+            <span class="hint-dot">•</span>
+            <span><kbd>Ctrl</kbd> + Molette pour zoomer</span>
+          </div>
+          <article id="reader-content" class="markdown-body"></article>
+          <div id="empty-state" class="empty-state hidden">
+            <img src="/icon.svg" class="empty-logo" alt="LecteurMD">
+            <h2>Aucun document ouvert</h2>
+            <p>Ouvrez un fichier Markdown, sélectionnez-en un dans votre historique à droite ou glissez-déposez un fichier <code>.md</code> ici.</p>
+            <div class="empty-actions">
+              <button id="empty-open" class="primary-btn">Ouvrir un fichier…</button>
+              <button id="empty-new" class="secondary-btn">Nouveau document</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="editor-view" class="editor-view hidden">
+        <div class="editor-paper">
+          <textarea id="editor-textarea" spellcheck="true" placeholder="Écrivez votre document Markdown ici…"></textarea>
+        </div>
+      </div>
+    </main>
+
+    <!-- HISTORIQUE À DROITE -->
+    <aside id="history-panel" class="sidebar sidebar-right">
+      <div class="sidebar-header">
+        <div class="sb-title-wrap">
+          <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Historique</span>
+        </div>
+        <button id="btn-close-history" class="sb-close" title="Masquer l'historique">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="history-filter" placeholder="Rechercher un fichier récent…">
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+  </div>
+
+  <div id="zoom-pill" class="zoom-pill hidden">100%</div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-box">
+      <img src="/icon.svg" class="drop-logo" alt="LecteurMD">
+      <div class="drop-txt">Déposez votre fichier Markdown (.md) pour l'ouvrir</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

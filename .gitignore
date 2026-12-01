@@ -1,0 +1,10 @@
+# Données locales (historique, réglages, port) — recréées automatiquement
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Système
+Thumbs.db
+desktop.ini
